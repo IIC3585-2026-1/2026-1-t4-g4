@@ -2,6 +2,8 @@
 
 Aplicacion web progresiva inspirada en SplittyPie para dividir gastos entre amigos.
 
+Demo: https://phenomenal-strudel-431fa0.netlify.app/
+
 ## Como probar
 
 La app usa solo HTML, CSS y JavaScript.

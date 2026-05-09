@@ -266,26 +266,45 @@ async function registerServiceWorker() {
 }
 
 async function showDemoNotification() {
-  if (!("Notification" in window) || !("serviceWorker" in navigator)) {
-    alert("Este navegador no soporta notificaciones con service worker.");
+  if (!window.isSecureContext) {
+    alert("Las notificaciones y service workers requieren HTTPS o localhost.");
+    return;
+  }
+
+  if (!("serviceWorker" in navigator)) {
+    alert("Este navegador no expone service workers en este contexto.");
+    return;
+  }
+
+  if (!("Notification" in window)) {
+    alert("Este navegador no expone la API de notificaciones en esta vista.");
     return;
   }
 
   const permission = await Notification.requestPermission();
-  if (permission !== "granted") return;
+  if (permission !== "granted") {
+    alert("El permiso de notificaciones no fue concedido.");
+    return;
+  }
 
-  const registration = await navigator.serviceWorker.ready;
-  const settlements = calculateSettlements();
-  const body = settlements[0]
-    ? `${getPersonName(settlements[0].from)} le debe ${formatMoney(settlements[0].amount)} a ${getPersonName(settlements[0].to)}.`
-    : "No hay deudas pendientes en esta cuenta.";
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    const settlements = calculateSettlements();
+    const body = settlements[0]
+      ? `${getPersonName(settlements[0].from)} le debe ${formatMoney(settlements[0].amount)} a ${getPersonName(settlements[0].to)}.`
+      : "No hay deudas pendientes en esta cuenta.";
 
-  // En la demo dispara una notificacion desde el SW; el listener push real esta en sw.js.
-  registration.active?.postMessage({
-    type: "DEMO_PUSH",
-    title: "Resumen Split Grupo 4",
-    body
-  });
+    // Demo local: showNotification usa el registro del SW; el push real se maneja en sw.js.
+    await registration.showNotification("Resumen Split Grupo 4", {
+      body,
+      icon: "icons/icon-192.png",
+      badge: "icons/maskable-512.png",
+      tag: "split-grupo4-demo"
+    });
+  } catch (error) {
+    console.error("No se pudo mostrar la notificacion", error);
+    alert("No se pudo mostrar la notificacion. Revisa permisos del sitio y del sistema.");
+  }
 }
 
 elements.peopleForm.addEventListener("submit", event => {
