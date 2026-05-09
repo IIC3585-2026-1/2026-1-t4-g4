@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#246b5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Split Grupo 4">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Split Grupo 4</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Grupo 4 · PWA</p>
+      <h1>Split Grupo 4</h1>
+    </div>
+    <button class="icon-button" id="themeButton" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+      <span id="themeIcon">☾</span>
+    </button>
+  </header>
+
+  <main class="app-shell">
+    <section class="summary-panel" aria-labelledby="summaryTitle">
+      <div>
+        <p class="eyebrow">Cuenta actual</p>
+        <h2 id="summaryTitle">Viaje o salida</h2>
+        <p class="muted" id="onlineStatus">Revisando conexion...</p>
+      </div>
+      <div class="summary-grid">
+        <article>
+          <span id="totalAmount">$0</span>
+          <small>Total gastado</small>
+        </article>
+        <article>
+          <span id="peopleCount">0</span>
+          <small>Personas</small>
+        </article>
+        <article>
+          <span id="expenseCount">0</span>
+          <small>Gastos</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Controles PWA">
+      <button id="installButton" type="button" hidden>Instalar app</button>
+      <button id="notifyButton" type="button">Probar notificacion</button>
+      <button id="resetButton" class="secondary" type="button">Reiniciar datos</button>
+    </section>
+
+    <section class="content-grid">
+      <form class="panel" id="peopleForm">
+        <h2>Personas</h2>
+        <label for="personName">Nombre</label>
+        <div class="input-row">
+          <input id="personName" name="personName" autocomplete="off" placeholder="Ej: Cata">
+          <button type="submit">Agregar</button>
+        </div>
+        <ul class="people-list" id="peopleList" aria-live="polite"></ul>
+      </form>
+
+      <form class="panel" id="expenseForm">
+        <h2>Nuevo gasto</h2>
+        <label for="expenseTitle">Descripcion</label>
+        <input id="expenseTitle" name="expenseTitle" autocomplete="off" placeholder="Ej: Pizza">
+
+        <div class="form-grid">
+          <div>
+            <label for="expenseAmount">Monto</label>
+            <input id="expenseAmount" name="expenseAmount" type="number" min="1" step="1" placeholder="12000">
+          </div>
+          <div>
+            <label for="paidBy">Pago</label>
+            <select id="paidBy" name="paidBy"></select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Se divide entre</legend>
+          <div class="checkbox-list" id="participantsList"></div>
+        </fieldset>
+
+        <button type="submit">Guardar gasto</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Gastos</h2>
+        <span id="syncState">Guardado local</span>
+      </div>
+      <ul class="expense-list" id="expenseList" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Quien le paga a quien</h2>
+      <ul class="settlement-list" id="settlementList" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <template id="emptyTemplate">
+    <li class="empty-state">Todavia no hay datos. Agrega personas y un gasto para calcular la division.</li>
+  </template>
+
+  <script src="main.js"></script>
+</body>
+</html>
